@@ -1,0 +1,54 @@
+{
+ "updated_at": "2026-12-16T19:15:00+07:00",
+ "pause_until": "2026-12-17T19:00:00+07:00",
+ "pause_reason": "пауза после 6 Shorts + 5 клипов за вечер; ждём показы",
+ "last_measure": "2026-12-16T19:15:00+07:00",
+ "queue": [
+  {
+   "platform": "vk",
+   "id": "hook_test_01",
+   "variable": "hook",
+   "file": "hook_test_01.mp4"
+  },
+  {
+   "platform": "youtube",
+   "id": "short_07_btc_el",
+   "variable": "voice",
+   "file": "short_07_btc_el.mp4"
+  },
+  {
+   "platform": "youtube",
+   "id": "hook_test_01",
+   "variable": "hook",
+   "file": "hook_test_01.mp4"
+  },
+  {
+   "platform": "vk",
+   "id": "short_07_btc_el",
+   "variable": "voice",
+   "file": "short_07_btc_el.mp4"
+  }
+ ],
+ "metrics": {
+  "youtube_shorts": 6,
+  "youtube_views": [
+   0,
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "vk_clips": 5,
+  "vk_views": [
+   14,
+   20,
+   16,
+   11,
+   8
+  ],
+  "vk_unique": 29,
+  "ftd": 0,
+  "signals_30d": 0
+ }
+}

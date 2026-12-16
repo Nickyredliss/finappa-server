@@ -14,6 +14,7 @@ from .db import Database
 from .handlers import admin, common, course, signals, stats
 from .reminders import reminder_loop
 from .auto_signals import auto_signal_loop
+from .growth_report import growth_report_loop
 from .texts import COURSE_LESSONS
 from .web import create_app
 
@@ -72,6 +73,7 @@ async def main() -> None:
         server.serve(),
         reminder_loop(bot, db, cfg),
         auto_signal_loop(bot, db, cfg),
+        growth_report_loop(bot, db, cfg),
     )
 
 
