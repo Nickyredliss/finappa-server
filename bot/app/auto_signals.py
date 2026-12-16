@@ -28,13 +28,19 @@ def _f(x) -> float:
     return float(x)
 
 
+BINANCE_HOSTS = ["https://api.binance.us", "https://api.binance.com"]
+
+
 def fetch_klines(symbol: str, interval: str, limit: int = 120) -> list:
-    url = (
-        f"https://api.binance.com/api/v3/klines?symbol={symbol}"
-        f"&interval={interval}&limit={limit}"
-    )
-    with urllib.request.urlopen(url, timeout=20) as r:
-        return json.load(r)
+    last = None
+    for host in BINANCE_HOSTS:
+        url = f"{host}/api/v3/klines?symbol={symbol}&interval={interval}&limit={limit}"
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return json.load(r)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+    raise last
 
 
 def rsi(closes: list[float], period: int = 14) -> list[float]:
