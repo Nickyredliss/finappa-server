@@ -81,6 +81,9 @@ def build_text(db) -> str:
 
 
 async def growth_report_loop(bot, db, cfg) -> None:
+    if os.getenv("GROWTH_REPORT_ENABLED", "0") != "1":
+        logger.info("growth report loop disabled (GROWTH_REPORT_ENABLED != 1)")
+        return
     logger.info("growth report loop started: hour=%s MSK", REPORT_HOUR)
     while True:
         try:
